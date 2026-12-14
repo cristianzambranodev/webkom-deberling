@@ -1,0 +1,63 @@
+---
+// Ilustraciones de relleno mientras llegan las fotos reales de sus trabajos.
+interface Props { kind: 'unas' | 'cejas' | 'pestanas' | 'maquillaje' | 'clases' | 'nailart'; tone?: number; label?: boolean; }
+const { kind, tone = 0, label = true } = Astro.props;
+const bgs = ['#F6E3E1', '#EFD3D1', '#E7C5C4', '#F3E7E4'];
+const nails = ['#9B1B30', '#5A3438', '#C59997', '#111111', '#E7C5C4'];
+const bg = bgs[tone % bgs.length];
+const n = (i: number) => nails[(i + tone) % nails.length];
+---
+<div class="art" style={`--bg:${bg}`}>
+  <svg viewBox="0 0 200 200" role="img" aria-label="Ilustración provisional">
+    {kind === 'unas' && (
+      <g>
+        {[0, 1, 2, 3].map((i) => <g transform={`translate(${42 + i * 34} ${60 + Math.abs(i - 1.5) * 10}) rotate(${(i - 1.5) * 6})`}><rect x="-13" y="0" width="26" height="110" rx="13" fill="#F1D4C8"/><path d="M-11 4 Q0 -34 11 4 L11 34 Q0 40 -11 34z" fill={n(i)}/><path d="M-6 0 Q-3 -14 0 -18" stroke="#fff" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/></g>)}
+      </g>
+    )}
+    {kind === 'nailart' && (
+      <g>
+        {[0, 1, 2].map((i) => <g transform={`translate(${60 + i * 40} 58) rotate(${(i - 1) * 8})`}><path d="M-16 10 Q0 -40 16 10 L16 70 Q0 80 -16 70z" fill={i === 1 ? '#fff' : n(0)} stroke="#5A3438" stroke-width="1.5"/>{i === 1 && <path d="M-16 10 Q0 -40 16 10 Q0 0 -16 10z" fill="#9B1B30"/>}<circle cx="0" cy="30" r="4" fill="#E8C66A"/><circle cx="-6" cy="44" r="2.5" fill="#fff" opacity=".8"/><circle cx="6" cy="52" r="2" fill="#E8C66A"/></g>)}
+      </g>
+    )}
+    {kind === 'cejas' && (
+      <g fill="none" stroke-linecap="round">
+        <path d="M30 98 Q75 52 130 78 Q150 86 170 96" stroke="#5A3438" stroke-width="10"/>
+        {Array.from({ length: 22 }).map((_, i) => <path d={`M${38 + i * 6} ${92 - Math.sin(i / 7) * 24} l${4} ${-10}`} stroke="#5A3438" stroke-width="1.6" opacity=".7"/>)}
+        <path d="M45 140 Q100 112 155 140" stroke="#5A3438" stroke-width="3"/>
+        <ellipse cx="100" cy="146" rx="22" ry="12" fill="#5A3438" opacity=".85"/>
+      </g>
+    )}
+    {kind === 'pestanas' && (
+      <g fill="none" stroke="#111" stroke-linecap="round">
+        <path d="M35 110 Q100 60 165 110" stroke-width="4"/>
+        <path d="M35 110 Q100 150 165 110" stroke-width="2" opacity=".5"/>
+        <circle cx="100" cy="112" r="18" fill="#5A3438" stroke="none"/>
+        {Array.from({ length: 15 }).map((_, i) => { const t = i / 14; const x = 40 + t * 120; const y = 110 - Math.sin(t * Math.PI) * 38; return <path d={`M${x} ${y} q${(t - .5) * 22} -22 ${(t - .5) * 34} -30`} stroke-width="2.2"/>; })}
+      </g>
+    )}
+    {kind === 'maquillaje' && (
+      <g>
+        <rect x="58" y="100" width="34" height="70" rx="6" fill="#111"/>
+        <rect x="62" y="74" width="26" height="30" rx="3" fill="#E8C66A"/>
+        <path d="M64 74 L64 44 Q75 30 86 44 L86 74z" fill="#9B1B30"/>
+        <circle cx="138" cy="118" r="34" fill="#fff" stroke="#5A3438" stroke-width="2"/>
+        <circle cx="138" cy="118" r="24" fill="#E7C5C4"/>
+        <path d="M128 108 q10 -6 18 2" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+      </g>
+    )}
+    {kind === 'clases' && (
+      <g>
+        <rect x="45" y="60" width="110" height="80" rx="10" fill="#fff" stroke="#5A3438" stroke-width="2"/>
+        <path d="M100 60 L100 140" stroke="#5A3438" stroke-width="2"/>
+        {[0, 1, 2].map((i) => <path d={`M55 ${80 + i * 16} h35 M110 ${80 + i * 16} h35`} stroke="#C59997" stroke-width="3" stroke-linecap="round"/>)}
+        <path d="M150 40 l12 30 -8 3z" fill="#9B1B30"/>
+      </g>
+    )}
+  </svg>
+  {label && <span class="tag">Foto pendiente</span>}
+</div>
+<style>
+  .art { position: relative; background: var(--bg); width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+  .art svg { width: 78%; height: 78%; }
+  .tag { position: absolute; left: .7rem; bottom: .7rem; font: 700 .64rem var(--sans); letter-spacing: .12em; text-transform: uppercase; background: rgba(255,255,255,.85); color: var(--wine); padding: .25rem .55rem; border-radius: 999px; }
+</style>

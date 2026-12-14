@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import Cherry from '../components/Cherry.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { waHref } from '../lib/contact';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BeautySalon', name: site.name, url: site.url, description,
+  slogan: 'Tu belleza, nuestro arte.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Barranquilla', addressRegion: 'Atlántico', addressCountry: 'CO' },
+  image: new URL('/og.jpg', site.url).href,
+  sameAs: [site.instagram, site.threads],
+};
+const p = Astro.url.pathname === '/' ? '' : '/';
+const links = [{ h: 'servicios', l: 'Servicios' }, { h: 'trabajos', l: 'Trabajos' }, { h: 'sobre-mi', l: 'Sobre mí' }, { h: 'contacto', l: 'Contacto' }];
+---
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {site.temporal && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#EFD3D1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="es_CO" /><meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.jpg', site.url).href} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  {site.preview && <div class="preview-bar" role="note">Vista previa de Webkom · Lo marcado <span class="ph">provisional</span> se completa con la información de Deberling.</div>}
+  <header class="hdr">
+    <div class="wrap bar">
+      <a href="/" class="brand" aria-label="Deberling Castro Studio, inicio"><Cherry size={36} class="ch" /><span><strong>Deberling Castro</strong><small>Studio</small></span></a>
+      <nav aria-label="Principal"><ul id="menu" class="menu">{links.map((x) => <li><a href={`${p}#${x.h}`}>{x.l}</a></li>)}</ul></nav>
+      <a class="btn btn-cherry cta" href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Agenda tu cita</a>
+      <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><Icon name="menu" /></button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="big"><Cherry size={56} class="ch2" /><p>Tu belleza,<br /><em>nuestro arte.</em></p></div>
+      <div class="cols">
+        <div><h3>Home studio</h3><p>{site.zona} · Atención solo con cita<br />No hacemos domicilios</p></div>
+        <div><h3>Agenda</h3><p><a href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener">WhatsApp</a></p>{site.preview && <p><span class="ph">Horario pendiente</span></p>}</div>
+        <div><h3>Síguenos</h3><p><a href={site.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={site.threads} target="_blank" rel="noopener">Threads</a></p></div>
+      </div>
+      <p class="legal">© {new Date().getFullYear()} Deberling Castro Studio · Sitio por <a href="https://webkomagency.com" target="_blank" rel="noopener">Webkom</a></p>
+    </div>
+  </footer>
+  <a class="float" href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener" aria-label="Agenda por WhatsApp"><Icon name="whatsapp" /></a>
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.hdr .toggle');
+    const menu = document.getElementById('menu');
+    const set = (open: boolean) => { btn?.setAttribute('aria-expanded', String(open)); btn?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); menu?.classList.toggle('open', open); };
+    btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  </script>
+</body>
+</html>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgba(255,248,246,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 1.4rem; height: 74px; }
+  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; margin-right: auto; color: var(--wine); }
+  .brand span { display: grid; line-height: 1; }
+  .brand strong { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
+  .brand small { font-size: .7rem; letter-spacing: .42em; text-transform: uppercase; color: var(--cherry); font-weight: 700; margin-top: .25rem; }
+  .menu { display: flex; gap: .2rem; list-style: none; margin: 0; padding: 0; }
+  .menu a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--wine); padding: .5rem .85rem; border-radius: 999px; }
+  .menu a:hover { background: var(--blush); }
+  .cta { padding: .7rem 1.2rem; font-size: .92rem; }
+  .toggle { display: none; width: 44px; height: 44px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--wine); cursor: pointer; }
+  @media (max-width: 900px) {
+    .toggle { display: block; } .cta { display: none; }
+    nav { position: absolute; inset: 74px 0 auto; }
+    .menu { display: none; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--line); padding: .8rem 1.25rem 1.4rem; }
+    .menu.open { display: flex; }
+    .menu a { font-family: var(--serif); font-size: 1.6rem; padding: .45rem 0; background: none; }
+  }
+  .ftr { background: var(--wine); color: #f6e3e1; padding: 4rem 0 2rem; }
+  .ftr :global(.ch2) { color: var(--blush); }
+  .big { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 3rem; }
+  .big p { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; color: #fff; }
+  .big em { color: var(--powder); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+  .cols h3 { font-family: var(--sans); font-weight: 700; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--powder); margin-bottom: .6rem; }
+  .cols a { color: #fff; }
+  .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; opacity: .75; }
+  .float { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60; width: 58px; height: 58px; border-radius: 50%; background: #1FAF54; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(0,0,0,.45); transition: transform .2s; }
+  .float:hover { transform: scale(1.06); }
+  .float :global(svg) { width: 30px; height: 30px; }
+</style>

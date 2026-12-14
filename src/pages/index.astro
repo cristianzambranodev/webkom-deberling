@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import Cherry from '../components/Cherry.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { waHref } from '../lib/contact';
+
+// Servicios vistos en su Instagram. Precios y duraciones: pendientes (no están publicados).
+const servicios = [
+  { id: 'acrilicas', t: 'Uñas acrílicas', d: 'Largo y forma a tu gusto, con diseños de tendencia y acabado impecable.', foto: 'cromado-rosa', alt: 'Uñas acrílicas cuadradas en rosa cromado', cat: 'Uñas' },
+  { id: 'softgel', t: 'Soft Gel', d: 'Extensión ligera y flexible que no maltrata tu uña natural.', foto: 'francesa-blanca', alt: 'Uñas en francesa blanca con flor en relieve', cat: 'Uñas' },
+  { id: 'nailart', t: 'Nail art', d: 'Francesas, flores 3D, piedras, dorados y diseños de temporada.', foto: 'flor-dorada', alt: 'Uñas rosa con flores y detalles dorados', cat: 'Uñas' },
+  { id: 'cejas', t: 'Micropigmentación de cejas', d: 'Cejas definidas que duran meses, diseñadas para tu rostro.', foto: 'cejas-antes-despues', alt: 'Antes y después de un diseño de cejas', cat: 'Cejas' },
+  { id: 'maquillaje', t: 'Maquillaje social', d: 'Para grados, matrimonios, cumpleaños y eventos.', foto: 'maquillaje-social', alt: 'Maquillaje social con sombras doradas', cat: 'Maquillaje' },
+  { id: 'pestanas', t: 'Pestañas', d: 'Una mirada más intensa, con el estilo que va contigo.', cat: 'Pestañas', pend: 'Tipo: clásicas, volumen o lifting' },
+] as const;
+const faqs = [
+  { q: '¿Atiendes a domicilio?', a: 'No. Atendemos solo en nuestro home studio, con cita previa.' },
+  { q: '¿Cómo agendo?', a: 'Escríbenos por WhatsApp o llena el formulario de esta página con el servicio y la fecha que prefieres. Te confirmamos la disponibilidad por chat.' },
+  { q: '¿Dónde quedan?', a: `Estamos en ${site.zona}. Te enviamos la ubicación exacta cuando confirmes tu cita.` },
+  { q: '¿Cuánto cuesta cada servicio?' },
+  { q: '¿Cuánto dura cada servicio?' },
+  { q: '¿Qué formas de pago aceptan?' },
+  { q: '¿Qué pasa si necesito cancelar o mover mi cita?' },
+];
+const galeria = [
+  ['navidad-plumas', 'Uñas', 'Diseño navideño con lazo, esfera y copo de nieve'],
+  ['francesa-colores', 'Uñas', 'Francesa en azul y amarillo con puntos'],
+  ['maquillaje-social', 'Maquillaje', 'Maquillaje social con sombras doradas'],
+  ['navidad-baston', 'Uñas', 'Uñas rojas con bastón de caramelo y copos'],
+  ['azul-estrellas', 'Uñas', 'Uñas almendra azules con flores y estrellas doradas'],
+  ['cejas-antes-despues', 'Cejas', 'Antes y después de un diseño de cejas'],
+  ['cromo-dorado', 'Uñas', 'Nude con borde dorado cromado'],
+  ['flores-playa', 'Uñas', 'Uñas con flores 3D, conchas y francesa celeste'],
+  ['vino-nude', 'Uñas', 'Combinación vino y nude con línea dorada'],
+  ['halloween-plumas', 'Uñas', 'Diseño de Halloween con fantasma y araña'],
+  ['fantasmas', 'Uñas', 'Fantasmas en relieve y gotas rojas'],
+  ['francesa-blanca', 'Uñas', 'Francesa blanca clásica con flor'],
+] as const;
+const cats = ['Todo', 'Uñas', 'Cejas', 'Maquillaje'];
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.filter((f) => f.a).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Deberling Castro Studio | Uñas, cejas y maquillaje en Barranquilla" description="Home studio en Barranquilla: uñas acrílicas, Soft Gel, nail art, micropigmentación de cejas, pestañas y maquillaje social. Atención solo con cita. Agenda por WhatsApp.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="copy">
+        <p class="eyebrow"><Cherry size={18} /> Home studio · {site.zona}</p>
+        <h1>Uñas, cejas y <em>maquillaje</em> en Barranquilla</h1>
+        <p class="lead">Tu belleza, nuestro arte. Amamos verte brillar.</p>
+        <div class="actions">
+          <a class="btn btn-cherry" href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Agenda por WhatsApp</a>
+          <a class="btn btn-line" href="#trabajos">Ver trabajos</a>
+        </div>
+      </div>
+      <div class="collage">
+        <img class="c1" src="/trabajos/navidad-plumas.webp" alt="Uñas navideñas en rojo y rosa sobre plumas blancas" width="432" height="575" fetchpriority="high" />
+        <img class="c2" src="/trabajos/flor-dorada.webp" alt="Uñas rosa con flores y anillo dorado" width="431" height="575" />
+        <img class="c3" src="/trabajos/cromo-dorado.webp" alt="Uñas nude con borde dorado" width="432" height="575" />
+        <span class="sticker"><Icon name="calendar-check" /> Solo con cita</span>
+      </div>
+    </div>
+    <ul class="trust wrap" aria-label="Por qué elegirnos">
+      <li><Icon name="shield-check" /> Soft Gel que cuida tu uña natural</li>
+      <li><Icon name="house" /> Home studio, atención solo con cita</li>
+      <li><Cherry size={20} /> Uñas, cejas, pestañas y maquillaje en un solo lugar</li>
+    </ul>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow">Servicios</p><h2 class="title">Lo que hacemos <em>por ti</em></h2></div>
+        <p class="lead">Elige tu servicio y escríbenos. Te respondemos con disponibilidad y precio. {site.preview && <span class="ph">Precios «desde» pendientes</span>}</p>
+      </div>
+      <div class="services">
+        {servicios.map((s) => (
+          <article class="svc" id={s.id}>
+            {'foto' in s ? <div class="svc-img"><img src={`/trabajos/${s.foto}.webp`} alt={s.alt} width="432" height="575" loading="lazy" /></div> : <div class="svc-img noimg"><Icon name="eye" /></div>}
+            <div class="svc-body">
+              <p class="cat">{s.cat}</p>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+              {site.preview && <p class="meta"><span class="ph">Desde $ y duración pendientes</span>{'pend' in s && <> <span class="ph">{s.pend}</span></>}</p>}
+              <a class="go" href={waHref(`Hola Deberling, quiero agendar ${s.t}`)} target="_blank" rel="noopener">Agendar este servicio <Icon name="arrow" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="clases">
+        <div class="cl-art"><Icon name="graduation-cap" /></div>
+        <div>
+          <p class="eyebrow">Clases</p>
+          <h3>Aprende con nosotras</h3>
+          <p>También damos clases. Escríbenos para conocer los próximos cupos.</p>
+          {site.preview && <p class="meta"><span class="ph">Pendiente: qué enseña, formato, duración y precio</span></p>}
+          <a class="btn btn-line" href={waHref('Hola Deberling, quiero información sobre las clases')} target="_blank" rel="noopener">Quiero información</a>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h3>Preguntas frecuentes</h3>
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <div class="ans">{f.a ? <p>{f.a}</p> : <p><span class="ph">Pendiente</span> Respuesta por confirmar con Deberling.</p>}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="trabajos">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow light">Trabajos</p><h2 class="title">Tu belleza, <em>nuestro arte</em></h2></div>
+        <div class="chips" role="group" aria-label="Filtrar trabajos">
+          {cats.map((c, i) => <button type="button" class="chip" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+        </div>
+      </div>
+      <ul class="grid">
+        {galeria.map(([f, c, alt]) => <li data-cat={c}><img src={`/trabajos/${f}.webp`} alt={alt} width="432" height="575" loading="lazy" /></li>)}
+      </ul>
+      <p class="more"><a class="btn btn-ghost" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Ver más en Instagram</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="sobre-mi">
+    <div class="wrap about">
+      <div class="portrait"><img src="/trabajos/deberling.webp" alt="Deberling Castro" width="300" height="300" loading="lazy" /><Cherry size={56} class="pc" /></div>
+      <div>
+        <p class="eyebrow">Sobre mí</p>
+        <h2 class="title">Hola, soy <em>Deberling</em></h2>
+        <p class="lead" style="margin:1.2rem 0">Atiendo en mi home studio en Barranquilla, con cita y con todo el cariño. Amamos verte brillar.</p>
+        {site.preview && <p class="pend"><span class="ph">Pendiente</span> Su historia: hace cuánto lo hace, dónde se formó y por qué abrió su home studio.</p>}
+        <ul class="facts">
+          <li><Icon name="house" /> Home studio en {site.zona}</li>
+          <li><Icon name="calendar-check" /> Atención solo con cita</li>
+          <li><Icon name="ban" /> No hacemos domicilios</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contacto">
+    <div class="wrap contact-in">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2 class="title">Agenda tu <em>cita</em></h2>
+        <p class="lead" style="margin:1rem 0 1.6rem">Cuéntanos qué te quieres hacer y cuándo. Te confirmamos por WhatsApp.</p>
+        <ul class="info">
+          <li><strong>Dónde</strong><span>{site.zona}. Te enviamos la ubicación exacta al confirmar tu cita. {site.preview && <span class="ph">Confirmar zona</span>}</span></li>
+          <li><strong>Horario</strong><span>{site.preview && <span class="ph">Pendiente</span>}</span></li>
+          <li><strong>Domicilios</strong><span>No hacemos domicilios.</span></li>
+        </ul>
+        <p class="note2">Esto es una solicitud de cita, no una reserva automática.</p>
+      </div>
+      <form class="form" data-wa-form data-intro="Hola Deberling, quiero agendar una cita." data-wa={site.whatsapp} data-fallback={site.contactFallback.href} data-fallback-label={site.contactFallback.label}>
+        <label>Nombre<input data-label="Nombre" name="nombre" required autocomplete="given-name" /></label>
+        <label>Servicio
+          <select data-label="Servicio" name="servicio" required><option value="">Elige un servicio</option>{servicios.map((s) => <option>{s.t}</option>)}<option>Clases</option><option>Otro</option></select>
+        </label>
+        <div class="row">
+          <label>Fecha preferida<input type="date" data-label="Fecha preferida" name="fecha" /></label>
+          <label>Franja
+            <select data-label="Franja" name="franja"><option value="">Cualquiera</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select>
+          </label>
+        </div>
+        <label>Comentario <span class="opt">(opcional)</span><textarea data-label="Comentario" name="comentario" rows="3" placeholder="Por ejemplo: diseño, largo o referencia"></textarea></label>
+        <button class="btn btn-cherry" type="submit"><Icon name="whatsapp" /> Enviar por WhatsApp</button>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initContactForms } from '../scripts/contact-form';
+  initContactForms();
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const items = document.querySelectorAll<HTMLElement>('.grid li');
+  chips.forEach((b) => b.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const c = b.dataset.cat;
+    items.forEach((li) => { li.hidden = c !== 'Todo' && li.dataset.cat !== c; });
+  }));
+</script>
+<style>
+  .hero { background: radial-gradient(120% 80% at 90% 0%, var(--powder) 0%, var(--blush) 45%, var(--paper) 100%); padding-bottom: 2rem; overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; padding: clamp(3rem, 7vw, 5.5rem) 0 3rem; }
+  @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; } }
+  h1 { font-size: clamp(2.9rem, 7.5vw, 5.4rem); margin: 1rem 0 1.2rem; letter-spacing: -.01em; }
+  h1 em { font-style: italic; color: var(--cherry); }
+  .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2rem; }
+  .collage { position: relative; height: clamp(360px, 48vw, 520px); }
+  .collage img { position: absolute; object-fit: cover; border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(90,52,56,.55); border: 6px solid #fff; }
+  .c1 { left: 0; top: 4%; width: 54%; height: 80%; border-radius: 200px 200px var(--r) var(--r) !important; }
+  .c2 { right: 0; top: 0; width: 42%; height: 48%; transform: rotate(3deg); }
+  .c3 { right: 5%; bottom: 0; width: 40%; height: 46%; transform: rotate(-2deg); }
+  .sticker { position: absolute; left: 6%; bottom: 4%; display: inline-flex; align-items: center; gap: .45rem; background: var(--ink); color: #fff; font-weight: 700; font-size: .9rem; padding: .6rem 1rem; border-radius: 999px; transform: rotate(-4deg); }
+  .sticker :global(.icon) { width: 18px; height: 18px; }
+  .trust { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 800px) { .trust { grid-template-columns: 1fr; } }
+  .trust li { display: flex; align-items: center; gap: .7rem; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; font-weight: 600; color: var(--wine); }
+  .trust :global(svg) { width: 22px; height: 22px; flex: none; color: var(--cherry); }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.8rem; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  @media (max-width: 960px) { .services { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .services { grid-template-columns: 1fr; } }
+  .svc { background: #fff; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; scroll-margin-top: 90px; }
+  .svc:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(90,52,56,.6); }
+  .svc-img { aspect-ratio: 4/3; overflow: hidden; background: var(--blush); }
+  .svc-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .5s; }
+  .svc:hover .svc-img img { transform: scale(1.04); }
+  .noimg { display: grid; place-items: center; color: var(--mauve); }
+  .noimg :global(.icon) { width: 56px; height: 56px; }
+  .svc-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+  .cat { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--wine-2); }
+  .svc h3 { font-size: 1.6rem; }
+  .svc p { color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .go { margin-top: auto; padding-top: .6rem; display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--cherry); text-decoration: none; }
+  .go :global(svg) { width: 18px; height: 18px; transition: transform .2s; }
+  .go:hover :global(svg) { transform: translateX(4px); }
+  .clases { margin-top: 1.4rem; display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: center; background: var(--blush); border-radius: var(--r); padding: 1.6rem; }
+  @media (max-width: 600px) { .clases { grid-template-columns: 1fr; } }
+  .cl-art { aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; background: #fff; color: var(--cherry); max-width: 220px; }
+  .cl-art :global(.icon) { width: 72px; height: 72px; }
+  @media (max-width: 600px) { .cl-art { width: 96px; } .cl-art :global(.icon) { width: 44px; height: 44px; } }
+  .clases h3 { font-size: 2rem; margin: .4rem 0 .6rem; }
+  .clases p { color: var(--wine); margin-bottom: .8rem; }
+  .faq { margin-top: 4rem; max-width: 820px; }
+  .faq h3 { font-size: 2rem; margin-bottom: 1rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; font-weight: 700; color: var(--wine); font-size: 1.08rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--cherry); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  .ans { padding-bottom: 1.2rem; color: var(--muted); }
+  .dark { background: var(--ink); color: #f5e9e7; }
+  .dark .title { color: #fff; } .dark .title em { color: var(--powder); }
+  .eyebrow.light { color: var(--powder); }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { font: 600 .92rem var(--sans); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); padding: .55rem 1.1rem; border-radius: 999px; cursor: pointer; }
+  .chip[aria-pressed='true'] { background: var(--blush); color: var(--wine); border-color: var(--blush); }
+  .note { margin-bottom: 1.4rem; color: #d9c4c2; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; } }
+  .grid li { border-radius: 16px; overflow: hidden; aspect-ratio: 3/4; background: #2a1a1c; }
+  .grid img { width: 100%; height: 100%; object-fit: cover; }
+  .grid li[hidden] { display: none; }
+  .more { margin-top: 2.2rem; text-align: center; }
+  .btn-ghost { color: #fff; border-color: rgba(255,255,255,.4); }
+  .btn-ghost:hover { background: #fff; color: var(--ink); }
+  .about { display: grid; grid-template-columns: .9fr 1.2fr; gap: 3.5rem; align-items: start; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+  .portrait { position: relative; max-width: 420px; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 30px 60px -30px rgba(90,52,56,.6); }
+  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .facts li { display: flex; align-items: center; gap: .7rem; font-weight: 600; color: var(--wine); background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1.1rem; }
+  .facts :global(.icon) { width: 20px; height: 20px; color: var(--cherry); flex: none; }
+  .portrait :global(.pc) { position: absolute; right: -18px; top: -24px; color: var(--wine); }
+  .pend { margin-bottom: 1.6rem; color: var(--muted); }
+  .testis { display: grid; gap: 1rem; }
+  .testi { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.4rem; }
+  .testi blockquote { margin: 0 0 .6rem; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--wine); display: grid; gap: .4rem; }
+  .testi figcaption { font-size: .85rem; color: var(--wine-2); font-weight: 600; }
+  .contact { background: linear-gradient(180deg, var(--paper), var(--blush)); }
+  .contact-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .contact-in { grid-template-columns: 1fr; } }
+  .info { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .info li { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .info strong { color: var(--wine); }
+  .info span { color: var(--muted); }
+  .note2 { margin-top: 1.2rem; font-size: .92rem; color: var(--muted); }
+  .form { display: grid; gap: 1.05rem; background: #fff; border-radius: var(--r); padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 30px 60px -40px rgba(90,52,56,.6); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+  label { display: grid; gap: .4rem; font-weight: 700; font-size: .95rem; color: var(--wine); }
+  .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea { font: 400 1rem var(--sans); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: .85rem 1rem; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cherry); }
+  .status { color: var(--cherry); font-size: .9rem; min-height: 1em; }
+</style>
