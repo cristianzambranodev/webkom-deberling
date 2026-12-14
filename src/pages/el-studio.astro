@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { waHref } from '../lib/contact';
+---
+<Base title="El studio | Deberling Castro Studio, home studio en Barranquilla" description="Conoce a Deberling Castro y su home studio en Barranquilla: uñas, cejas, pestañas y maquillaje con atención solo con cita.">
+  <PageHead kicker="El studio" titulo="Hola, soy <em>Deberling</em>" />
+  <section class="section">
+    <div class="wrap intro">
+      <figure class="portrait"><img src="/trabajos/deberling.webp" alt="Deberling Castro" width="300" height="300" /></figure>
+      <div>
+        <p class="quote">«Tu belleza, nuestro arte. Amamos verte brillar.»</p>
+        <p class="lead">Atiendo en mi home studio en {site.zona}, solo con cita. Así cada clienta tiene su espacio y su tiempo, sin afanes: escuchamos lo que quieres, elegimos juntas el diseño y lo hacemos con todo el detalle.</p>
+        <p class="lead">Hago uñas, cejas, pestañas y maquillaje, y también doy clases para quienes quieren aprender.</p>
+      </div>
+    </div>
+  </section>
+  <section class="valores">
+    <div class="wrap v-in">
+      <div><span>01</span><h2>Tu tiempo, solo tuyo</h2><p>Trabajamos con cita para atenderte con calma.</p></div>
+      <div><span>02</span><h2>Detalle en cada uña</h2><p>Relieves, dorados, francesas y diseños de temporada.</p></div>
+      <div><span>03</span><h2>Cuidamos tu uña</h2><p>Con Soft Gel tienes extensión sin maltratar tu uña natural.</p></div>
+    </div>
+  </section>
+  <section class="strip" aria-label="Algunos trabajos">
+    {['vino-nude', 'francesa-colores', 'cromo-dorado', 'navidad-baston'].map((f) => <img src={`/trabajos/${f}.webp`} alt="" width="432" height="575" loading="lazy" />)}
+  </section>
+  <section class="section cta">
+    <div class="wrap cta-in">
+      <h2 class="title">¿Te vemos <em>pronto</em>?</h2>
+      <div class="acts">
+        <a class="btn btn-cherry" href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Agenda tu cita</a>
+        <a class="ulink" href={site.instagram} target="_blank" rel="noopener">Síguenos en Instagram <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { display: grid; grid-template-columns: 420px 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .portrait { margin: 0; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; border-radius: 400px 400px var(--r) var(--r); filter: grayscale(1); max-width: 420px; }
+  .quote { font-family: var(--serif); font-style: italic; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; color: var(--cherry); margin-bottom: 1.6rem; }
+  .intro .lead + .lead { margin-top: 1rem; }
+  @media (max-width: 860px) { .intro { grid-template-columns: 1fr; } .portrait img { max-width: 340px; } }
+  .valores { background: var(--blush); padding: clamp(3.5rem, 7vw, 5rem) 0; }
+  .v-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .v-in span { font-size: .8rem; font-weight: 700; letter-spacing: .12em; color: var(--cherry); }
+  .v-in h2 { font-size: 1.9rem; margin: .6rem 0 .5rem; }
+  .v-in p { color: var(--wine); }
+  @media (max-width: 760px) { .v-in { grid-template-columns: 1fr; } }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .strip img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+  @media (max-width: 600px) { .strip { grid-template-columns: 1fr 1fr; } }
+  .cta-in { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .acts { display: flex; gap: 1.6rem; align-items: center; flex-wrap: wrap; }
+</style>

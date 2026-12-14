@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { waHref } from '../lib/contact';
+import { servicios } from '../data/estudio';
+---
+<Base title="Agenda tu cita | Deberling Castro Studio, Barranquilla" description="Agenda tu cita en Deberling Castro Studio, home studio en Barranquilla. Escríbenos por WhatsApp o déjanos tus datos con el servicio y la fecha que prefieres.">
+  <PageHead kicker="Contacto" titulo="Agenda tu <em>cita</em>" texto="Cuéntanos qué te quieres hacer y cuándo. Te confirmamos por WhatsApp." />
+  <section class="section">
+    <div class="wrap contact-in">
+      <form class="form" data-wa-form data-intro="Hola Deberling, quiero agendar una cita." data-wa={site.whatsapp} data-fallback={site.contactFallback.href} data-fallback-label={site.contactFallback.label}>
+        <label>Nombre<input data-label="Nombre" name="nombre" required autocomplete="given-name" /></label>
+        <label>Servicio
+          <select data-label="Servicio" name="servicio" required><option value="">Elige un servicio</option>{servicios.map((s) => <option>{s.t}</option>)}<option>Clases</option><option>Otro</option></select>
+        </label>
+        <div class="row">
+          <label>Fecha preferida<input type="date" data-label="Fecha preferida" name="fecha" /></label>
+          <label>Franja
+            <select data-label="Franja" name="franja"><option value="">Cualquiera</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select>
+          </label>
+        </div>
+        <label>Comentario <span class="opt">(opcional)</span><textarea data-label="Comentario" name="comentario" rows="3" placeholder="Por ejemplo: diseño, largo o referencia"></textarea></label>
+        <button class="btn btn-cherry" type="submit"><Icon name="whatsapp" /> Enviar por WhatsApp</button>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="note">Es una solicitud de cita: te confirmamos la hora por chat.</p>
+      </form>
+      <aside class="side">
+        <a class="canal" href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><b>WhatsApp</b><small>La forma más rápida de agendar</small></span><Icon name="arrow-up-right" /></a>
+        <a class="canal" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /><span><b>Instagram</b><small>@deberling_castro_studio</small></span><Icon name="arrow-up-right" /></a>
+        <ul class="info">
+          <li><strong>Dónde</strong><span>Home studio en {site.zona}. Te enviamos la ubicación exacta al confirmar tu cita.</span></li>
+          <li><strong>Citas</strong><span>Atendemos solo con cita previa.</span></li>
+          <li><strong>Domicilios</strong><span>No hacemos domicilios.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initContactForms } from '../scripts/contact-form';
+  initContactForms();
+</script>
+<style>
+  .contact-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 860px) { .contact-in { grid-template-columns: 1fr; } }
+  .form { display: grid; gap: 1.05rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1.4rem, 3vw, 2.4rem); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+  label { display: grid; gap: .4rem; font-weight: 700; font-size: .9rem; color: var(--wine); }
+  .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea { font: 400 1rem var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: .85rem 1rem; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cherry); }
+  .status { color: var(--cherry); font-size: .9rem; min-height: 1em; }
+  .note { font-size: .88rem; color: var(--muted); }
+  .side { display: grid; gap: .8rem; }
+  .canal { display: grid; grid-template-columns: 26px 1fr 20px; gap: 1rem; align-items: center; text-decoration: none; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: var(--r); transition: background .2s; }
+  .canal:hover { background: var(--blush); }
+  .canal :global(.icon) { width: 24px; height: 24px; color: var(--cherry); }
+  .canal b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.35rem; color: var(--wine); }
+  .canal small { color: var(--muted); font-size: .9rem; }
+  .info { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--line); }
+  .info li { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .info strong { color: var(--wine); }
+  .info span { color: var(--muted); }
+</style>
