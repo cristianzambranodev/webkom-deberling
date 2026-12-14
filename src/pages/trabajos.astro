@@ -17,7 +17,7 @@ const slug = (c: string) => (c === 'Uñas' ? 'unas' : c.toLowerCase());
     <ul class="grid">
       {galeria.map((g, i) => (
         <li data-cat={slug(g.cat)}>
-          <button type="button" class="open" data-i={i} aria-label={`Ampliar: ${g.alt}`}>
+          <button type="button" class="open" data-i={i} aria-label={`${g.cat}. Ampliar: ${g.alt}`}>
             <img src={`/trabajos/${g.f}.webp`} alt={g.alt} width="432" height="575" loading={i < 6 ? 'eager' : 'lazy'} />
             <span class="tag">{g.cat}</span>
           </button>
@@ -61,7 +61,7 @@ const slug = (c: string) => (c === 'Uñas' ? 'unas' : c.toLowerCase());
   .gal { padding: 2rem 0 clamp(4rem, 8vw, 6rem); }
   .filtros { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.8rem; position: sticky; top: 74px; z-index: 5; background: var(--paper); padding: .8rem 0; }
   .filtros button { font: 600 .9rem var(--sans); color: var(--wine); background: transparent; border: 1px solid var(--line); padding: .55rem 1rem; border-radius: 2px; cursor: pointer; display: inline-flex; gap: .5rem; align-items: center; }
-  .filtros span { font-size: .75rem; opacity: .6; }
+  .filtros span { font-size: .75rem; opacity: .85; }
   .filtros button[aria-pressed='true'] { background: var(--wine); color: #fff; border-color: var(--wine); }
   .grid { list-style: none; margin: 0; padding: 0; columns: 4 240px; column-gap: .9rem; }
   .grid li { break-inside: avoid; margin-bottom: .9rem; }

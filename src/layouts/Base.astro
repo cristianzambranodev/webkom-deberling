@@ -42,7 +42,7 @@ const links = [{ h: '/servicios/', l: 'Servicios' }, { h: '/trabajos/', l: 'Trab
   {site.preview && <div class="preview-bar" role="note">Vista previa de Webkom · Lo marcado <span class="ph">provisional</span> se completa con la información de Deberling.</div>}
   <header class="hdr">
     <div class="wrap bar">
-      <a href="/" class="brand" aria-label="Deberling Castro Studio, inicio"><Cherry size={36} class="ch" /><span><strong>Deberling Castro</strong><small>Studio</small></span></a>
+      <a href="/" class="brand"><Cherry size={36} class="ch" /><span><strong>Deberling Castro</strong><small>Studio</small></span></a>
       <nav aria-label="Principal"><ul id="menu" class="menu">{links.map((x) => <li><a href={x.h} aria-current={path.startsWith(x.h) ? 'page' : undefined}>{x.l}</a></li>)}</ul></nav>
       <a class="btn btn-cherry cta" href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener">Agenda tu cita</a>
       <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><Icon name="menu" /></button>
@@ -56,11 +56,11 @@ const links = [{ h: '/servicios/', l: 'Servicios' }, { h: '/trabajos/', l: 'Trab
         <p class="f-claim">Tu belleza, <em>nuestro arte.</em></p>
       </div>
       <div class="cols">
-        <div><h3>El studio</h3><p>Home studio en {site.zona}<br />Atención solo con cita<br />No hacemos domicilios</p></div>
-        <div><h3>Explora</h3><ul>{links.map((x) => <li><a href={x.h}>{x.l}</a></li>)}</ul></div>
-        <div><h3>Agenda</h3><ul><li><a href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener">WhatsApp</a></li><li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={site.threads} target="_blank" rel="noopener">Threads</a></li></ul></div>
+        <div><p class="fh">El studio</p><p>Home studio en {site.zona}<br />Atención solo con cita<br />No hacemos domicilios</p></div>
+        <div><p class="fh">Explora</p><ul>{links.map((x) => <li><a href={x.h}>{x.l}</a></li>)}</ul></div>
+        <div><p class="fh">Agenda</p><ul><li><a href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener">WhatsApp</a></li><li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li><li><a href={site.threads} target="_blank" rel="noopener">Threads</a></li></ul></div>
       </div>
-      <p class="legal"><span>© {new Date().getFullYear()} Deberling Castro Studio</span><span>Hecho por <a href="https://www.webkom.online/" target="_blank" rel="noopener">Webkom Agency</a></span></p>
+      <p class="legal"><span>© {new Date().getFullYear()} Deberling Castro Studio</span><span><a href="/tratamiento-de-datos/">Tratamiento de datos</a></span><span>Hecho por <a href="https://www.webkom.online/" target="_blank" rel="noopener">Webkom Agency</a></span></p>
     </div>
   </footer>
   <a class="float" href={waHref('Hola Deberling, quiero agendar una cita')} target="_blank" rel="noopener" aria-label="Agenda por WhatsApp"><Icon name="whatsapp" /></a>
@@ -104,7 +104,7 @@ const links = [{ h: '/servicios/', l: 'Servicios' }, { h: '/trabajos/', l: 'Trab
   .f-claim em { color: var(--powder); }
   .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 2.4rem 0; }
   @media (max-width: 700px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
-  .cols h3 { font-family: var(--sans); font-weight: 700; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--powder); margin-bottom: .8rem; }
+  .cols .fh { font-family: var(--sans); font-weight: 700; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--powder); margin-bottom: .8rem; }
   .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
   .cols a { color: #fff; text-decoration: none; } .cols a:hover { text-decoration: underline; }
   .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; opacity: .8; }

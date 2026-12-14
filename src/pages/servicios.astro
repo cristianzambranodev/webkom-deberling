@@ -8,7 +8,7 @@ import { waHref } from '../lib/contact';
 import { servicios } from '../data/estudio';
 const ld = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: servicios.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: s.t, description: s.d, areaServed: site.zona, provider: { '@type': 'BeautySalon', name: site.name } } })) };
 ---
-<Base title="Servicios: uñas acrílicas, Soft Gel, cejas y maquillaje | Deberling Castro Studio" description="Uñas acrílicas, Soft Gel, nail art, micropigmentación de cejas, pestañas y maquillaje social en Barranquilla. Atención solo con cita. Agenda por WhatsApp.">
+<Base title="Servicios de uñas, cejas y maquillaje | Deberling Castro" description="Uñas acrílicas, Soft Gel, nail art, micropigmentación de cejas, pestañas y maquillaje social en Barranquilla. Atención solo con cita. Agenda por WhatsApp.">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <PageHead kicker="Servicios" titulo="Nuestros <em>servicios</em>" texto="Todo en un solo lugar y con cita. Escoge el servicio, mándanos tu referencia y te respondemos con disponibilidad y precio." />
 
