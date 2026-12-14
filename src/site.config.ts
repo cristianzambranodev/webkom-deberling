@@ -3,7 +3,7 @@ export const site = {
   name: 'Deberling Castro Studio',
   url: 'https://deberling.webkomagency.com',
   temporal: true, // true = no indexar mientras vive en el subdominio temporal
-  preview: true,  // true = muestra la franja de vista previa y las marcas de contenido provisional
+  preview: false,  // true = muestra la franja de vista previa y las marcas de contenido provisional
   /** PENDIENTE: número de WhatsApp en formato 57XXXXXXXXXX. Con él, los botones abren el chat con el servicio ya escrito.
    *  Mientras tanto se usa el enlace corto de su bio, que no permite mensaje prellenado. */
   whatsapp: '',
